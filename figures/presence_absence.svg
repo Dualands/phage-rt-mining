@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="430" viewBox="0 0 660 430" font-family="Helvetica,Arial,sans-serif">
+<rect width="660" height="430" fill="#ffffff"/>
+<text x="24" y="34" font-size="19" font-weight="600" fill="#1a1d21">Candidate #1 against RT, across ~30,000 phage genomes</text>
+<text x="24" y="58" font-size="13" fill="#5b6168">Genome counts. A genuine RT accessory protein should leave the red cell empty.</text>
+<text x="440" y="108" font-size="13" font-weight="600" fill="#1a1d21" text-anchor="middle">Candidate #1</text>
+<text x="345" y="134" font-size="12" fill="#5b6168" text-anchor="middle">present</text>
+<text x="535" y="134" font-size="12" fill="#5b6168" text-anchor="middle">absent</text>
+<text x="230" y="202" font-size="12.5" font-weight="600" fill="#1a1d21" text-anchor="end">RT present</text>
+<text x="230" y="298" font-size="12.5" font-weight="600" fill="#1a1d21" text-anchor="end">RT absent</text>
+<rect x="250" y="150" width="182" height="88" rx="6" fill="#2e9e5b" fill-opacity="1" stroke="#2e9e5b" stroke-width="2"/>
+<text x="341" y="194" font-size="27" font-weight="600" fill="#ffffff" text-anchor="middle">7</text>
+<text x="341" y="216" font-size="11" fill="#ffffff" text-anchor="middle">DGR loci</text>
+<rect x="440" y="150" width="182" height="88" rx="6" fill="#ffffff" fill-opacity="1" stroke="#8a9099" stroke-width="1.2"/>
+<text x="531" y="194" font-size="27" font-weight="600" fill="#3c4147" text-anchor="middle">137</text>
+<text x="531" y="216" font-size="11" fill="#8a9099" text-anchor="middle">RT, no candidate</text>
+<rect x="250" y="246" width="182" height="88" rx="6" fill="#cc3b3b" fill-opacity="1" stroke="#cc3b3b" stroke-width="2"/>
+<text x="341" y="290" font-size="27" font-weight="600" fill="#ffffff" text-anchor="middle">29</text>
+<text x="341" y="312" font-size="11" fill="#ffffff" text-anchor="middle">candidate, no RT</text>
+<rect x="440" y="246" width="182" height="88" rx="6" fill="#ffffff" fill-opacity="1" stroke="#c9ccd1" stroke-width="1.2"/>
+<text x="531" y="290" font-size="27" font-weight="600" fill="#3c4147" text-anchor="middle">~29,700</text>
+<text x="531" y="312" font-size="11" fill="#8a9099" text-anchor="middle">neither</text>
+<text x="24" y="386" font-size="12" fill="#3c4147">The 29 genomes in red carry the candidate with no RT beside it. Re-searched with PF00078 at -E 1, far more permissive</text>
+<text x="24" y="405" font-size="12" fill="#3c4147">than the gathering cutoff, all 2,057 of their proteins returned 0 RT hits, so the RT is genuinely absent rather than missed.</text>
+<text x="24" y="424" font-size="12" fill="#3c4147">They are different phage genera, so this is not one odd clade. The candidate is rejected as an RT accessory protein.</text>
+</svg>

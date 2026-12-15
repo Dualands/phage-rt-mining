@@ -32,7 +32,13 @@ Phage RTs power diversity-generating retroelements (DGRs), retrons and other def
 
 Conclusion: its RT adjacency follows from where DGR cassettes insert (upstream of the tail genes they diversify). Positional conservation next to an RT is weak evidence of function, because phage genomes are built from operon modules. A second candidate (`KP063903_00049`) failed the same way.
 
-[GAP] Add 1–2 figures: a gene-order diagram of the five DGR loci (e.g. clinker) and the 2×2 presence/absence table.
+![Candidate #1 against RT across ~30,000 phage genomes](figures/presence_absence.svg)
+
+The candidate's position is conserved, and that turns out to be the problem:
+
+![Gene order around candidate #1](figures/dgr_loci.svg)
+
+Both figures are drawn from the result tables by `scripts/make_figures.py`.
 
 ## Method
 
@@ -67,9 +73,10 @@ phage-rt-mining/
 ├── .gitignore               # keeps raw data and large outputs out of git
 ├── scripts/
 │   ├── extract_neighbours.py    # genes within 10 either side of each RT
-│   └── score_clusters.py        # score neighbour families by RT lineages and hosts
+│   ├── score_clusters.py        # score neighbour families by RT lineages and hosts
+│   └── make_figures.py          # redraws the two README figures from the tables
 ├── results/                 # small summary tables only (CSVs, TSVs); no raw search output
-├── figures/
+├── figures/                 # dgr_loci.svg, presence_absence.svg
 ├── notes/
 │   └── lab-notebook.md      # dated log of what was run and what it showed
 └── docs/

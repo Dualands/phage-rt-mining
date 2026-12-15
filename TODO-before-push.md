@@ -19,14 +19,16 @@ Things only you can fill in. Nothing here blocks reading the repo; it blocks cal
   every command was recovered from `~/.zsh_history` and `COMMANDS.md` now holds the real
   ones. One step is still missing (the `awk`/`cut` that built `rt_to_genome.csv`); it is
   marked [NOT RECORDED].
-* ☐︎ Two figures: a gene-order diagram of the five DGR loci, and the 2x2 presence/absence
-  table. Then drop the `[GAP]` markers for them in the README.
+* ☑︎ Two figures: a gene-order diagram of the five DGR loci, and the 2x2 presence/absence
+  table. Both are in `figures/`, drawn by `scripts/make_figures.py`, and in the README.
+  The `[GAP]` marker for them is gone.
 * ☐︎ One line in the README on what prompted the project, with a citation.
 * ☑︎ Decide what the repo is called and whether it is public or private (`Dualands/phage-rt-mining`, private for now).
 
 ## Known gaps left in the text on purpose
 
-* `[GAP]` markers in `README.md` are placeholders, not oversights. Remove each as you fill it.
+* One `[GAP]` marker is left in `README.md`, for the opening line on what prompted the
+  project and its citation. It is a placeholder, not an oversight. Remove it as you fill it.
 * `[CHECK]` in `docs/METHODS.md`: confirm HHpred, ESMFold and Foldseek were the web servers.
   The history supports this: none of the three was ever installed, and the ESMFold PDBs
   were moved in from `~/Downloads`. Worth confirming from memory before the repo is public.

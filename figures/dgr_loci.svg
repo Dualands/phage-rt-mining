@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1352" height="568" viewBox="0 0 1352 568" font-family="Helvetica,Arial,sans-serif">
+<rect width="1352" height="568" fill="#ffffff"/>
+<text x="24" y="34" font-size="19" font-weight="600" fill="#1a1d21">Gene order around candidate #1</text>
+<text x="24" y="58" font-size="13" fill="#5b6168">Each row is one genome, aligned on the candidate gene. Boxes are consecutive genes; labels are the best Pfam hit.</text>
+<text x="343" y="86" font-size="11" fill="#8a9099" text-anchor="middle">-5</text>
+<text x="435" y="86" font-size="11" fill="#8a9099" text-anchor="middle">-4</text>
+<text x="527" y="86" font-size="11" fill="#8a9099" text-anchor="middle">-3</text>
+<text x="619" y="86" font-size="11" fill="#8a9099" text-anchor="middle">-2</text>
+<text x="711" y="86" font-size="11" fill="#8a9099" text-anchor="middle">-1</text>
+<text x="803" y="86" font-size="11" fill="#8a9099" text-anchor="middle">cand</text>
+<text x="895" y="86" font-size="11" fill="#8a9099" text-anchor="middle">+1</text>
+<text x="987" y="86" font-size="11" fill="#8a9099" text-anchor="middle">+2</text>
+<text x="1079" y="86" font-size="11" fill="#8a9099" text-anchor="middle">+3</text>
+<text x="1171" y="86" font-size="11" fill="#8a9099" text-anchor="middle">+4</text>
+<text x="1263" y="86" font-size="11" fill="#8a9099" text-anchor="middle">+5</text>
+<text x="24" y="100" font-size="12" font-weight="600" fill="#1a1d21">DGR loci (RT present)</text>
+<text x="36" y="135" font-size="13" font-weight="600" fill="#1a1d21">AY133112</text>
+<text x="124" y="135" font-size="10.5" fill="#8a9099">Vibrio phage VHML</text>
+<rect x="300" y="114" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="343.0" y="134" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="392" y="114" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="435.0" y="134" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="484" y="114" width="86" height="34" rx="4" fill="#e08a2e" stroke="none" stroke-width="0"/>
+<text x="527.0" y="134" font-size="10" fill="#ffffff" text-anchor="middle">target</text>
+<rect x="576" y="114" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="668" y="114" width="86" height="34" rx="4" fill="#cc3b3b" stroke="none" stroke-width="0"/>
+<text x="711.0" y="134" font-size="10" fill="#ffffff" text-anchor="middle">RT</text>
+<rect x="760" y="114" width="86" height="34" rx="4" fill="#2e9e5b" stroke="#1a1d21" stroke-width="1.6"/>
+<text x="803.0" y="134" font-size="10" fill="#ffffff" text-anchor="middle">cand #1</text>
+<rect x="852" y="114" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="895.0" y="134" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="944" y="114" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="987.0" y="134" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="1036" y="114" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="1079.0" y="134" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="1128" y="114" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="1171.0" y="134" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="1220" y="114" width="86" height="34" rx="4" fill="#c9ccd1" stroke="none" stroke-width="0"/>
+<text x="1263.0" y="134" font-size="9" fill="#5b6168" text-anchor="middle">Phage_P2_GpU</text>
+<text x="36" y="181" font-size="13" font-weight="600" fill="#1a1d21">FN297812</text>
+<text x="124" y="181" font-size="10.5" fill="#8a9099">Vibrio phage VP58.5</text>
+<rect x="300" y="160" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="343.0" y="180" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="392" y="160" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="435.0" y="180" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="484" y="160" width="86" height="34" rx="4" fill="#e08a2e" stroke="none" stroke-width="0"/>
+<text x="527.0" y="180" font-size="10" fill="#ffffff" text-anchor="middle">target</text>
+<rect x="576" y="160" width="86" height="34" rx="4" fill="#8d6fc4" stroke="none" stroke-width="0"/>
+<text x="619.0" y="180" font-size="10" fill="#ffffff" text-anchor="middle">bAvd</text>
+<rect x="668" y="160" width="86" height="34" rx="4" fill="#cc3b3b" stroke="none" stroke-width="0"/>
+<text x="711.0" y="180" font-size="10" fill="#ffffff" text-anchor="middle">RT</text>
+<rect x="760" y="160" width="86" height="34" rx="4" fill="#2e9e5b" stroke="#1a1d21" stroke-width="1.6"/>
+<text x="803.0" y="180" font-size="10" fill="#ffffff" text-anchor="middle">cand #1</text>
+<rect x="852" y="160" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="895.0" y="180" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="944" y="160" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="987.0" y="180" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="1036" y="160" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1128" y="160" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="1171.0" y="180" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="1220" y="160" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="1263.0" y="180" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<text x="36" y="227" font-size="13" font-weight="600" fill="#1a1d21">KT898134</text>
+<text x="124" y="227" font-size="10.5" fill="#8a9099">Aeromonas phage</text>
+<rect x="300" y="206" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="392" y="206" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="435.0" y="226" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="484" y="206" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="576" y="206" width="86" height="34" rx="4" fill="#8d6fc4" stroke="none" stroke-width="0"/>
+<text x="619.0" y="226" font-size="10" fill="#ffffff" text-anchor="middle">bAvd</text>
+<rect x="668" y="206" width="86" height="34" rx="4" fill="#cc3b3b" stroke="none" stroke-width="0"/>
+<text x="711.0" y="226" font-size="10" fill="#ffffff" text-anchor="middle">RT</text>
+<rect x="760" y="206" width="86" height="34" rx="4" fill="#2e9e5b" stroke="#1a1d21" stroke-width="1.6"/>
+<text x="803.0" y="226" font-size="10" fill="#ffffff" text-anchor="middle">cand #1</text>
+<rect x="852" y="206" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="944" y="206" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="987.0" y="226" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="1036" y="206" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1128" y="206" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1220" y="206" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<text x="36" y="273" font-size="13" font-weight="600" fill="#1a1d21">LC778250</text>
+<text x="124" y="273" font-size="10.5" fill="#8a9099">Aeromonas phage</text>
+<rect x="300" y="252" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="392" y="252" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="435.0" y="272" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="484" y="252" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="576" y="252" width="86" height="34" rx="4" fill="#8d6fc4" stroke="none" stroke-width="0"/>
+<text x="619.0" y="272" font-size="10" fill="#ffffff" text-anchor="middle">bAvd</text>
+<rect x="668" y="252" width="86" height="34" rx="4" fill="#cc3b3b" stroke="none" stroke-width="0"/>
+<text x="711.0" y="272" font-size="10" fill="#ffffff" text-anchor="middle">RT</text>
+<rect x="760" y="252" width="86" height="34" rx="4" fill="#2e9e5b" stroke="#1a1d21" stroke-width="1.6"/>
+<text x="803.0" y="272" font-size="10" fill="#ffffff" text-anchor="middle">cand #1</text>
+<rect x="852" y="252" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="944" y="252" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1036" y="252" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1128" y="252" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1220" y="252" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<text x="36" y="319" font-size="13" font-weight="600" fill="#1a1d21">OR438928</text>
+<text x="124" y="319" font-size="10.5" fill="#8a9099">Pseudoalteromonas phage (+2 near-identical)</text>
+<rect x="300" y="298" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="392" y="298" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="435.0" y="318" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="484" y="298" width="86" height="34" rx="4" fill="#e08a2e" stroke="none" stroke-width="0"/>
+<text x="527.0" y="318" font-size="10" fill="#ffffff" text-anchor="middle">target</text>
+<rect x="576" y="298" width="86" height="34" rx="4" fill="#8d6fc4" stroke="none" stroke-width="0"/>
+<text x="619.0" y="318" font-size="10" fill="#ffffff" text-anchor="middle">bAvd</text>
+<rect x="668" y="298" width="86" height="34" rx="4" fill="#cc3b3b" stroke="none" stroke-width="0"/>
+<text x="711.0" y="318" font-size="10" fill="#ffffff" text-anchor="middle">RT</text>
+<rect x="760" y="298" width="86" height="34" rx="4" fill="#2e9e5b" stroke="#1a1d21" stroke-width="1.6"/>
+<text x="803.0" y="318" font-size="10" fill="#ffffff" text-anchor="middle">cand #1</text>
+<rect x="852" y="298" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="944" y="298" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="987.0" y="318" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="1036" y="298" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1128" y="298" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1220" y="298" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<text x="24" y="358" font-size="12" font-weight="600" fill="#1a1d21">Same family, no RT</text>
+<text x="36" y="393" font-size="13" font-weight="600" fill="#1a1d21">MG592494</text>
+<text x="124" y="393" font-size="10.5" fill="#8a9099">no RT anywhere in the genome (+4 near-identical)</text>
+<rect x="300" y="372" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="392" y="372" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="484" y="372" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="576" y="372" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="668" y="372" width="86" height="34" rx="4" fill="#e08a2e" stroke="none" stroke-width="0"/>
+<text x="711.0" y="392" font-size="10" fill="#ffffff" text-anchor="middle">target</text>
+<rect x="760" y="372" width="86" height="34" rx="4" fill="#2e9e5b" stroke="#1a1d21" stroke-width="1.6"/>
+<text x="803.0" y="392" font-size="10" fill="#ffffff" text-anchor="middle">cand #1</text>
+<rect x="852" y="372" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="944" y="372" width="86" height="34" rx="4" fill="#c9ccd1" stroke="none" stroke-width="0"/>
+<text x="987.0" y="392" font-size="10" fill="#5b6168" text-anchor="middle">GerE</text>
+<rect x="1036" y="372" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1128" y="372" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1220" y="372" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<text x="36" y="439" font-size="13" font-weight="600" fill="#1a1d21">PQ189333</text>
+<text x="124" y="439" font-size="10.5" fill="#8a9099">no RT anywhere in the genome</text>
+<rect x="300" y="418" width="86" height="34" rx="4" fill="#c9ccd1" stroke="none" stroke-width="0"/>
+<text x="343.0" y="438" font-size="10" fill="#5b6168" text-anchor="middle">DUF2590</text>
+<rect x="392" y="418" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="435.0" y="438" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="484" y="418" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="576" y="418" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="619.0" y="438" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="668" y="418" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="760" y="418" width="86" height="34" rx="4" fill="#2e9e5b" stroke="#1a1d21" stroke-width="1.6"/>
+<text x="803.0" y="438" font-size="10" fill="#ffffff" text-anchor="middle">cand #1</text>
+<rect x="852" y="418" width="86" height="34" rx="4" fill="#4a7fb5" stroke="none" stroke-width="0"/>
+<text x="895.0" y="438" font-size="10" fill="#ffffff" text-anchor="middle">tail/struct</text>
+<rect x="944" y="418" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1036" y="418" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1128" y="418" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="1220" y="418" width="86" height="34" rx="4" fill="#eceef1" stroke="none" stroke-width="0"/>
+<rect x="24" y="466" width="13" height="13" rx="3" fill="#e08a2e"/>
+<text x="43" y="476" font-size="11.5" fill="#5b6168">CLec target (FGE-sulfatase)</text>
+<rect x="218.1" y="466" width="13" height="13" rx="3" fill="#8d6fc4"/>
+<text x="237.1" y="476" font-size="11.5" fill="#5b6168">bAvd accessory</text>
+<rect x="330.3" y="466" width="13" height="13" rx="3" fill="#cc3b3b"/>
+<text x="349.3" y="476" font-size="11.5" fill="#5b6168">reverse transcriptase</text>
+<rect x="486.6" y="466" width="13" height="13" rx="3" fill="#2e9e5b"/>
+<text x="505.6" y="476" font-size="11.5" fill="#5b6168">candidate #1 (91 aa)</text>
+<rect x="636.6" y="466" width="13" height="13" rx="3" fill="#4a7fb5"/>
+<text x="655.6" y="476" font-size="11.5" fill="#5b6168">tail / baseplate / capsid</text>
+<rect x="818.1" y="466" width="13" height="13" rx="3" fill="#eceef1"/>
+<text x="837.1" y="476" font-size="11.5" fill="#5b6168">no Pfam hit</text>
+<text x="24" y="506" font-size="12" fill="#3c4147">The candidate sits at 0 and the RT at -1 in all five DGR loci. bAvd is annotated at -2 in four of them; in AY133112 that gene</text>
+<text x="24" y="525" font-size="12" fill="#3c4147">carries stop codons and goes unannotated. A CLec target is annotated at -3 in three of the five; in the two Aeromonas loci</text>
+<text x="24" y="544" font-size="12" fill="#3c4147">none is annotated anywhere in the 21-gene window. The cassette order is conserved, but not every part of it is called in</text>
+<text x="24" y="563" font-size="12" fill="#3c4147">every genome.</text>
+<text x="24" y="582" font-size="12" fill="#3c4147">In genomes with no RT the candidate keeps its place beside the same structural genes. Its RT adjacency follows from where</text>
+<text x="24" y="601" font-size="12" fill="#3c4147">the cassette inserts, not from any partnership with the RT.</text>
+</svg>
