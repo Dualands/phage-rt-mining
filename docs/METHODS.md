@@ -8,7 +8,7 @@ Parameters below are taken from the project report (6 Oct 2026) and from the run
 
 **Lineage definition.** MMseqs2 clustering of the 147 recovered RT proteins at 90% identity, giving 76 lineages. This replaced host-genus counting, which inflated families because unclassified near-identical genomes counted as separate genera.
 
-**Neighbourhood annotation.** ±10 genes around each RT, annotated against Pfam-A (30,134 HMMs) with `hmmsearch --cut_ga`.
+**Neighbourhood annotation.** ±10 genes around each RT, annotated against Pfam-A (30,134 HMMs) with `hmmscan --cut_ga` (candidates and all neighbours). The proteins of the candidate-only genomes were later annotated with `hmmsearch --cut_ga` against Pfam-A.
 
 **Repeat detection (DGR TR/VR pairs).** `blastn` self-alignment of windowed loci:
 `-word_size 7 -dust no -evalue 10 -reward 1 -penalty -1 -gapopen 2 -gapextend 2`, corroborated with `-task dc-megablast`. Mismatches inspected base by base.
