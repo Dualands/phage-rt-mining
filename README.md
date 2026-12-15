@@ -88,11 +88,15 @@ mamba activate phage
 # then follow COMMANDS.md top to bottom
 ```
 
-The HMMER searches are recorded exactly, because HMMER writes its own options into its
-output tables. The MMseqs2 clustering, sequence extraction and repeat-search commands
-were not saved, so COMMANDS.md marks those [RECONSTRUCT] and gives the tool, the
-inputs and the output files. Taking that honestly: the pipeline is not reproducible
-end to end as it stands. Writing those steps out is the next piece of work.
+`COMMANDS.md` holds the commands as they were actually run, recovered from the shell
+history of the original run and cross-checked against the options HMMER writes into its
+own output tables. One step is missing from that history: the `awk`/`cut` that turned
+`inphared_rt.tbl` into `rt_protein_ids.txt` and `rt_to_genome.csv`. It is marked
+[NOT RECORDED] there.
+
+The honest caveat is that this is a recovered transcript, not a pipeline. The steps ran
+by hand, in sequence, with the thresholds in each command; turning them into scripts that
+re-run end to end is the next piece of work.
 
 Raw data is not stored here. INPHARED: https://github.com/RyanCook94/inphared
 (14 April 2025 release, RefSeq excluded). Pfam: PF00078 and Pfam-A.

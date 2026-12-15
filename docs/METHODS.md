@@ -1,14 +1,14 @@
 # Methods
 
-Parameters below are taken from the project report (6 Oct 2026) and from the run settings HMMER writes into its own output tables. Where a command was not saved, `../COMMANDS.md` marks it [RECONSTRUCT].
+Parameters below are taken from the project report (6 Oct 2026), from the run settings HMMER writes into its own output tables, and from the shell history of the original run. `../COMMANDS.md` holds those commands; the one step missing from the history is marked [NOT RECORDED] there.
 
 **Data.** INPHARED, 14 April 2025 release, RefSeq excluded: 2,484,471 proteins across ~30,000 genomes, with the metadata and gene-to-genome tables.
 
-**RT detection.** HMMER 3.4 `hmmsearch --cut_ga` with Pfam PF00078 (RVT_1). Positive control Bordetella phage BPP-1 (NC_005357): 1 hit, brt (NP_958675.1), E = 1.1e-16, bit score 52.9. Negative control phage T4 (NC_000866): 0 hits. Sensitivity re-checked at `-E 1e-5`: no extra hits.
+**RT detection.** HMMER 3.4 `hmmsearch --cut_ga` with Pfam PF00078 (RVT_1). Positive control Bordetella phage BPP-1 (NC_005357): 1 hit, brt (NP_958675.1), E = 1.1e-16, bit score 52.9. Negative control phage T4 (NC_000866): 0 hits. Both control protein sets are NCBI's own CDS translations (`rettype=fasta_cds_aa`), not Prodigal calls. Sensitivity re-checked at `-E 1e-5`: no extra hits.
 
 **Lineage definition.** MMseqs2 clustering of the 147 recovered RT proteins at 90% identity, giving 76 lineages. This replaced host-genus counting, which inflated families because unclassified near-identical genomes counted as separate genera.
 
-**Neighbourhood annotation.** ±10 genes around each RT, annotated against Pfam-A (30,134 HMMs) with `hmmscan --cut_ga` (candidates and all neighbours). The proteins of the candidate-only genomes were later annotated with `hmmsearch --cut_ga` against Pfam-A.
+**Neighbourhood annotation.** ±10 genes around each RT, clustered into families with MMseqs2 `easy-cluster --min-seq-id 0.3 -c 0.8` (30% identity, loose enough to group a family, in contrast to the 90% used to collapse the RTs), then annotated against Pfam-A (30,134 HMMs) with `hmmscan --cut_ga` (candidates and all neighbours). The proteins of the candidate-only genomes were later annotated with `hmmsearch --cut_ga` against Pfam-A.
 
 **Repeat detection (DGR TR/VR pairs).** `blastn` self-alignment of windowed loci:
 `-word_size 7 -dust no -evalue 10 -reward 1 -penalty -1 -gapopen 2 -gapextend 2`, corroborated with `-task dc-megablast`. Mismatches inspected base by base.

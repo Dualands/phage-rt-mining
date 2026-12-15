@@ -15,8 +15,10 @@ Things only you can fill in. Nothing here blocks reading the repo; it blocks cal
 
 ## Worth doing
 
-* ☐︎ Fill the [RECONSTRUCT] lines in `COMMANDS.md` from `history | grep mmseqs`
-  (and `grep seqkit`, `grep blastn`) while that history still exists.
+* ☑︎ Fill the [RECONSTRUCT] lines in `COMMANDS.md` from the shell history. Done: almost
+  every command was recovered from `~/.zsh_history` and `COMMANDS.md` now holds the real
+  ones. One step is still missing (the `awk`/`cut` that built `rt_to_genome.csv`); it is
+  marked [NOT RECORDED].
 * ☐︎ Two figures: a gene-order diagram of the five DGR loci, and the 2x2 presence/absence
   table. Then drop the `[GAP]` markers for them in the README.
 * ☐︎ One line in the README on what prompted the project, with a citation.
@@ -26,3 +28,5 @@ Things only you can fill in. Nothing here blocks reading the repo; it blocks cal
 
 * `[GAP]` markers in `README.md` are placeholders, not oversights. Remove each as you fill it.
 * `[CHECK]` in `docs/METHODS.md`: confirm HHpred, ESMFold and Foldseek were the web servers.
+  The history supports this: none of the three was ever installed, and the ESMFold PDBs
+  were moved in from `~/Downloads`. Worth confirming from memory before the repo is public.
