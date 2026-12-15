@@ -4,7 +4,7 @@ A small, laptop-scale genome-mining pipeline that finds reverse transcriptases (
 
 Self-directed, unsupervised project. Started October 2026. Everything here is computational; no wet-lab validation has been done.
 
-[GAP] Add one line on what prompted the project, with a citation to the genome-mining work that inspired it.
+What prompted it: the reference DGR survey catalogued a curated set of over 350 of them from the GenBank data available at the time, classified their cassette architectures, and required an accessory gene to turn up in several DGRs before counting it as a class (Wu et al., 2018, *Nucleic Acids Research* 46(1):11–24, doi:10.1093/nar/gkx1150). Phage genome databases have grown a great deal since. So a cheap question is worth asking: re-run a small version of that search on current data, and see whether anything sitting beside a phage RT was too rare to make the cut then and is common enough now.
 
 ## Question
 

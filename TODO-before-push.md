@@ -22,13 +22,13 @@ Things only you can fill in. Nothing here blocks reading the repo; it blocks cal
 * ☑︎ Two figures: a gene-order diagram of the five DGR loci, and the 2x2 presence/absence
   table. Both are in `figures/`, drawn by `scripts/make_figures.py`, and in the README.
   The `[GAP]` marker for them is gone.
-* ☐︎ One line in the README on what prompted the project, with a citation.
+* ☑︎ One line in the README on what prompted the project, with a citation (Wu et al. 2018,
+  NAR 46(1):11-24). Reword it in your own voice if you would rather.
 * ☑︎ Decide what the repo is called and whether it is public or private (`Dualands/phage-rt-mining`, private for now).
 
 ## Known gaps left in the text on purpose
 
-* One `[GAP]` marker is left in `README.md`, for the opening line on what prompted the
-  project and its citation. It is a placeholder, not an oversight. Remove it as you fill it.
+* No `[GAP]` markers are left in `README.md`.
 * `[CHECK]` in `docs/METHODS.md`: confirm HHpred, ESMFold and Foldseek were the web servers.
   The history supports this: none of the three was ever installed, and the ESMFold PDBs
   were moved in from `~/Downloads`. Worth confirming from memory before the repo is public.
