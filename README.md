@@ -20,11 +20,12 @@ Phage RTs power diversity-generating retroelements (DGRs), retrons and other def
 | Proteins searched | 2,484,471 (INPHARED, ~30,000 genomes) |
 | RTs found (Pfam PF00078, gathering cutoff) | 147 in 144 genomes |
 | Distinct RT lineages (MMseqs2, 90% identity) | 76 |
-| DGR loci resolved to full architecture | 5 (conservatively 4 independent), across Vibrio, Aeromonas, Pseudoalteromonas |
+| DGR loci with a TR/VR repeat pair | 5 (conservatively 4 independent), across Vibrio, Aeromonas, Pseudoalteromonas |
+| Of those, loci with the whole cassette annotated | 3 (see `figures/dgr_loci.svg`) |
 | Adenine-specific mutagenesis confirmed base by base | 2 loci: 7/7 and 17/17 template-repeat mismatches on adenines |
 | Candidate DGR accessory protein (91 aa ORF) | Rejected after four tests |
 
-**Main finding: a negative result.** A 91 aa uncharacterised protein sits directly downstream of the RT in every DGR locus. It looked like a new DGR accessory factor. It isn't:
+**Main finding: a negative result.** A 91 aa uncharacterised protein sits directly downstream of the RT in all five DGR loci. It looked like a new DGR accessory factor. It isn't:
 
 * It occurs in 29 genomes with no RT (re-checked at a permissive cutoff: still zero RTs).
 * The RT-free genomes are different phage genera, so this isn't a single-clade artefact.
@@ -114,6 +115,7 @@ Raw data is not stored here. INPHARED: https://github.com/RyanCook94/inphared
 * Gene coordinates come from a Prodigal re-annotation (Pharokka wasn't available); homologues matched by blastp.
 * Neighbourhoods were read off INPHARED's sequential gene numbering rather than coordinates, with a fixed window of 10 genes either side.
 * Adenine specificity checked base by base in 2 of 5 loci.
+* "DGR locus" here means a TR/VR repeat pair with an RT beside it. The surrounding cassette is fully annotated in only 3 of the 5: bAvd is called in 4 (AY133112's copy carries stop codons, so Pfam misses it) and a CLec target in 3, with none annotated anywhere in the 21-gene window of the two Aeromonas loci.
 * Repeat search used relaxed `blastn` scoring, corroborated with `dc-megablast` but not a dedicated repeat finder.
 * No systematic literature review; novelty claims rest on database searches.
 

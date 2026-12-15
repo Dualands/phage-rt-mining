@@ -23,6 +23,8 @@ Parameters below are taken from the project report (6 Oct 2026), from the run se
 
 FN297812's 91 aa ORF is 100% identical to AY133112's, so the conservative count of independent loci is four.
 
+What "DGR locus" means here is a TR/VR repeat pair with an RT beside it; all five meet that. The rest of the cassette is annotated in only three of them. bAvd is called at RT−1 in four: AY133112's copy carries two stop codons (noted by Wu et al. 2018 for VHML) and is not called. A CLec target (FGE-sulfatase) is called at RT−2 in three; in KT898134 and LC778250 no target is annotated anywhere in the ±10-gene window, so for those two the architecture rests on the repeats and the RT alone. `../figures/dgr_loci.svg` shows this gene by gene.
+
 **Family search for the candidate.** MMseqs2 `easy-search -s 7.5 -e 1e-5 --max-seqs 5000` against all proteins, with a persistent index. 36 hits in 36 genomes.
 
 | | Candidate present | Candidate absent |
