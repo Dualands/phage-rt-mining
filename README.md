@@ -1,0 +1,120 @@
+# Mining 30,000 phage genomes for reverse transcriptase neighbourhoods
+
+A small, laptop-scale genome-mining pipeline that finds reverse transcriptases (RTs) in public bacteriophage genomes, characterises the genes and repeats around them, and tests whether "conserved neighbour" candidates survive falsification.
+
+Self-directed, unsupervised project. Started October 2026. Everything here is computational; no wet-lab validation has been done.
+
+[GAP] Add one line on what prompted the project, with a citation to the genome-mining work that inspired it.
+
+## Question
+
+Phage RTs power diversity-generating retroelements (DGRs), retrons and other defence or diversification systems. Large-scale searches have recovered RTs nobody had described. Two questions:
+
+1. Does a small version of that search, run on a laptop with free tools, recover known RT systems correctly?
+2. Do any genes sitting consistently beside phage RTs look like unrecognised RT partners, and do they hold up under testing?
+
+## First results
+
+| Result | Value |
+|---|---|
+| Proteins searched | 2,484,471 (INPHARED, ~30,000 genomes) |
+| RTs found (Pfam PF00078, gathering cutoff) | 147 in 144 genomes |
+| Distinct RT lineages (MMseqs2, 90% identity) | 76 |
+| DGR loci resolved to full architecture | 5 (conservatively 4 independent), across Vibrio, Aeromonas, Pseudoalteromonas |
+| Adenine-specific mutagenesis confirmed base by base | 2 loci: 7/7 and 17/17 template-repeat mismatches on adenines |
+| Candidate DGR accessory protein (91 aa ORF) | Rejected after four tests |
+
+**Main finding: a negative result.** A 91 aa uncharacterised protein sits directly downstream of the RT in every DGR locus. It looked like a new DGR accessory factor. It isn't:
+
+* It occurs in 29 genomes with no RT (re-checked at a permissive cutoff: still zero RTs).
+* The RT-free genomes are different phage genera, so this isn't a single-clade artefact.
+* In those genomes it stays beside the tail/receptor-binding module, not the retroelement.
+
+Conclusion: its RT adjacency follows from where DGR cassettes insert (upstream of the tail genes they diversify). Positional conservation next to an RT is weak evidence of function, because phage genomes are built from operon modules. A second candidate (`KP063903_00049`) failed the same way.
+
+[GAP] Add 1–2 figures: a gene-order diagram of the five DGR loci (e.g. clinker) and the 2×2 presence/absence table.
+
+## Method
+
+```
+INPHARED proteins ──► hmmsearch PF00078 ──► 147 RTs ──► MMseqs2 cluster (90%) ──► 76 lineages
+                                              │
+                                              ├─► ±10 genes ──► Pfam-A annotation ──► candidate neighbours
+                                              ├─► blastn self-alignment ──► TR/VR repeat pairs (DGRs)
+                                              └─► candidate ──► MMseqs2 family search ──► presence/absence + neighbourhood tests
+```
+
+Every stage was checked against a known answer before being trusted:
+
+| Stage | Check | Outcome |
+|---|---|---|
+| RT detection | Bordetella phage BPP-1 (known DGR RT) | 1 hit, brt, E = 1.1e-16 |
+| RT detection | Phage T4 (no RT) | 0 hits |
+| RT detection | Re-run at `-E 1e-5` | 0 extra hits |
+| Neighbourhood annotation | Known DGR partner bAvd | Recovered unprompted |
+| Remote homology (HHpred) | Top lead | Correctly resolved to a known DGR target (CLec fold) |
+
+Full methods and parameters: `docs/METHODS.md`. Commands in run order: `COMMANDS.md`. Line-by-line walkthrough of the code: `docs/HOW_IT_WORKS.md`.
+
+## Repository layout
+
+```
+phage-rt-mining/
+├── README.md
+├── COMMANDS.md              # the run order, command by command
+├── LICENSE
+├── environment.yml          # conda environment (bioconda + conda-forge)
+├── .gitignore               # keeps raw data and large outputs out of git
+├── scripts/
+│   ├── extract_neighbours.py    # genes within 10 either side of each RT
+│   └── score_clusters.py        # score neighbour families by RT lineages and hosts
+├── results/                 # small summary tables only (CSVs, TSVs); no raw search output
+├── figures/
+├── notes/
+│   └── lab-notebook.md      # dated log of what was run and what it showed
+└── docs/
+    ├── METHODS.md
+    └── HOW_IT_WORKS.md
+```
+
+## Reproduce
+
+Most stages were run by hand at the shell; two steps are scripts. Run order, with the
+exact commands:
+
+```bash
+mamba env create -f environment.yml
+mamba activate phage
+# then follow COMMANDS.md top to bottom
+```
+
+The HMMER searches are recorded exactly, because HMMER writes its own options into its
+output tables. The MMseqs2 clustering, sequence extraction and repeat-search commands
+were not saved, so COMMANDS.md marks those [RECONSTRUCT] and gives the tool, the
+inputs and the output files. Taking that honestly: the pipeline is not reproducible
+end to end as it stands. Writing those steps out is the next piece of work.
+
+Raw data is not stored here. INPHARED: https://github.com/RyanCook94/inphared
+(14 April 2025 release, RefSeq excluded). Pfam: PF00078 and Pfam-A.
+
+## Limitations
+
+* RT search used PF00078 only; other RT families (RVT_2, RVT_3, group II intron maturases) weren't searched genome-wide.
+* Gene coordinates come from a Prodigal re-annotation (Pharokka wasn't available); homologues matched by blastp.
+* Neighbourhoods were read off INPHARED's sequential gene numbering rather than coordinates, with a fixed window of 10 genes either side.
+* Adenine specificity checked base by base in 2 of 5 loci.
+* Repeat search used relaxed `blastn` scoring, corroborated with `dc-megablast` but not a dedicated repeat finder.
+* No systematic literature review; novelty claims rest on database searches.
+
+## Next step
+
+Apply the same presence/absence test to RT-associated accessory genes reported in the published DGR literature, to see how many survive it.
+
+## Data and tools
+
+INPHARED (Cook et al., 2021, PHAGE) and Pfam, searched with HMMER 3.4, MMseqs2 18.8cc5c,
+Prodigal 2.6.3, BLAST+ 2.17.0, seqkit 2.14.0, Entrez Direct, Biopython 1.88 and pandas 3.0.6
+under Python 3.11.16, on a macOS laptop.
+
+Remote homology and structure checks ran on the public web servers (HHpred at the MPI
+Bioinformatics Toolkit, ESMFold, Foldseek); none of the three is installed locally.

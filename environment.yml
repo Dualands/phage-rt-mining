@@ -1,0 +1,21 @@
+# Exported from the laptop this project ran on (mamba env export --from-history).
+# Resolved versions at the time of the run, for the record:
+#   biopython 1.88, blast 2.17.0, hmmer 3.4, mmseqs2 18.8cc5c,
+#   pandas 3.0.6, prodigal 2.6.3, python 3.11.16, seqkit 2.14.0
+# HHpred, ESMFold and Foldseek are not in here: those ran on their public web servers.
+name: phage
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - biopython
+  - blast
+  - hmmer
+  - mafft
+  - minced
+  - mmseqs2
+  - pandas
+  - pip
+  - prodigal
+  - python=3.11
+  - seqkit

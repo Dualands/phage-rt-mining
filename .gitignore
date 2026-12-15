@@ -1,0 +1,56 @@
+# Raw and downloaded data (re-downloadable, too large for git)
+data/
+*.hmm
+*.h3f
+*.h3i
+*.h3m
+*.h3p
+*.faa
+*.fna
+*.gbk
+
+# MMseqs2 databases, indexes and temp folders
+mmseqs_db*/
+*_db
+*_db.*
+tmp/
+
+# Large raw search output (keep only small summary tables in results/)
+results/**/*.tbl
+results/**/*.domtbl
+results/**/*.m8
+
+# Python and OS clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+
+# Named big files from this run (all over 50 MB; GitHub rejects over 100 MB)
+data/14Apr2025_vConTACT2_proteins.faa
+data/14Apr2025_vConTACT2_gene_to_genome.csv
+data/Pfam-A.hmm*
+results/family/inphared_db*
+*.idx
+*.lookup
+*.index
+
+# results/: only the small summary tables are tracked; everything else stays local
+results/*
+!results/rt_to_genome.csv
+!results/rtclu_cluster.tsv
+!results/nbr_cluster.tsv
+!results/neighbours.tsv
+!results/cluster_scores.tsv
+!results/candidates.tsv
+!results/candidates_annotated.tsv
+!results/family/
+results/family/*
+!results/family/cand1_hits.tsv
+!results/tr_check/
+results/tr_check/*
+!results/tr_check/*.tsv
+
+# Local handoff snapshot, not part of the repo
+phage-handoff.md
