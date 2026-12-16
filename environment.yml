@@ -13,9 +13,10 @@ dependencies:
   - hmmer
   - mafft
   - minced
-  - mmseqs2
+  - mmseqs2=18.8cc5c   # pinned: other versions cluster slightly differently
   - pandas
   - pip
   - prodigal
   - python=3.11
   - seqkit
+  - snakemake-minimal   # runs workflow/Snakefile

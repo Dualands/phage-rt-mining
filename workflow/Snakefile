@@ -1,0 +1,170 @@
+# Phage RT neighbourhood pipeline.
+# Re-runs COMMANDS.md sections 2-6 end to end, with the same tools and thresholds.
+# Run from the project root:   snakemake -s workflow/Snakefile --cores 4
+#
+# controls -> RT search -> RT lineages -> neighbourhoods -> neighbour families
+#          -> scores -> candidates -> Pfam annotation -> summary
+
+configfile: "config/config.yaml"
+
+O = config["outdir"]
+T = config["threads"]
+
+
+rule all:
+    input:
+        f"{O}/controls.txt",
+        f"{O}/sensitivity.txt",
+        f"{O}/candidates_annotated.tsv",
+        f"{O}/summary.txt",
+
+
+# ---- Section 2: controls (known RT found, no RT in T4) ----
+rule controls:
+    input:
+        hmm=config["rt_hmm"],
+        pos=config["control_positive"],
+        neg=config["control_negative"],
+    output: f"{O}/controls.txt"
+    shell:
+        """
+        hmmsearch --cut_ga --tblout {O}/bpp1_rt.tbl {input.hmm} {input.pos} > /dev/null
+        hmmsearch --cut_ga --tblout {O}/t4_rt.tbl   {input.hmm} {input.neg} > /dev/null
+        pos=$(grep -vc '^#' {O}/bpp1_rt.tbl || true)
+        neg=$(grep -vc '^#' {O}/t4_rt.tbl || true)
+        echo "BPP-1 RT hits: $pos (expect 1)"  > {output}
+        echo "T4 RT hits:    $neg (expect 0)" >> {output}
+        [ "$pos" -ge 1 ] && [ "$neg" -eq 0 ] || {{ echo "Control failed" >&2; exit 1; }}
+        """
+
+
+# ---- Section 3: RT search across INPHARED ----
+rule rt_search:
+    input: hmm=config["rt_hmm"], faa=config["proteins"]
+    output:
+        tbl=f"{O}/inphared_rt.tbl",
+        domtbl=f"{O}/inphared_rt.domtbl",
+    threads: T
+    shell:
+        "hmmsearch --cut_ga --cpu {threads} --tblout {output.tbl} "
+        "--domtblout {output.domtbl} {input.hmm} {input.faa} > /dev/null"
+
+
+# The step that was [NOT RECORDED] in the hand run: protein ids from the table, and
+# the genome accession = everything before the last underscore.
+rule rt_table:
+    input: f"{O}/inphared_rt.tbl"
+    output:
+        ids=f"{O}/rt_protein_ids.txt",
+        csv=f"{O}/rt_to_genome.csv",
+    shell:
+        """
+        grep -v '^#' {input} | awk '!seen[$1]++ {{print $1}}' > {O}/rt_ids_unsorted.txt
+        sort {O}/rt_ids_unsorted.txt > {output.ids}
+        awk '{{g=$1; sub(/_[0-9]+$/, "", g); print $1","g}}' {O}/rt_ids_unsorted.txt > {output.csv}
+        """
+
+
+# Sensitivity check: does a looser E-value cutoff find any RT the gathering cutoff missed?
+rule sensitivity:
+    input: hmm=config["rt_hmm"], faa=config["proteins"], ids=f"{O}/rt_protein_ids.txt"
+    output: f"{O}/sensitivity.txt"
+    threads: T
+    shell:
+        """
+        hmmsearch -E 1e-5 --cpu {threads} --tblout {O}/inphared_rt_E5.tbl \
+            {input.hmm} {input.faa} > /dev/null
+        grep -v '^#' {O}/inphared_rt_E5.tbl | awk '{{print $1}}' | sort -u > {O}/rt_ids_E5.txt
+        extra=$(comm -13 {input.ids} {O}/rt_ids_E5.txt | wc -l)
+        echo "Extra RTs at -E 1e-5: $extra (0 means the gathering-cutoff set is complete)" > {output}
+        """
+
+
+# ---- Section 4: RT lineages (90% identity) ----
+rule rt_sequences:
+    input: faa=config["proteins"], csv=f"{O}/rt_to_genome.csv"
+    output: f"{O}/rts.faa"
+    script: "scripts/pull_sequences.py"
+
+rule rt_lineages:
+    input: f"{O}/rts.faa"
+    output: f"{O}/rtclu_cluster.tsv"
+    params: ident=config["rt_cluster_id"], cov=config["cluster_coverage"]
+    threads: T
+    shell:
+        "mmseqs easy-cluster {input} {O}/rtclu {O}/tmp_rt --min-seq-id {params.ident} "
+        "-c {params.cov} --threads {threads} > {O}/rt_lineages.log"
+
+
+# ---- Section 5: neighbourhoods and neighbour families ----
+rule neighbours:
+    input: faa=config["proteins"], csv=f"{O}/rt_to_genome.csv"
+    output: faa=f"{O}/neighbours.faa", tsv=f"{O}/neighbours.tsv"
+    params: window=config["window"]
+    script: "scripts/extract_neighbours.py"
+
+rule neighbour_families:
+    input: f"{O}/neighbours.faa"
+    output: f"{O}/nbr_cluster.tsv"
+    params: ident=config["nbr_cluster_id"], cov=config["cluster_coverage"]
+    threads: T
+    shell:
+        "mmseqs easy-cluster {input} {O}/nbr {O}/tmp_nbr --min-seq-id {params.ident} "
+        "-c {params.cov} --threads {threads} > {O}/neighbour_families.log"
+
+rule score_clusters:
+    input:
+        meta=config["metadata"],
+        rt=f"{O}/rtclu_cluster.tsv",
+        clu=f"{O}/nbr_cluster.tsv",
+        nbr=f"{O}/neighbours.tsv",
+    output: f"{O}/cluster_scores.tsv"
+    script: "scripts/score_clusters.py"
+
+
+# ---- Section 6: candidates and their Pfam annotation ----
+rule candidates:
+    input: scores=f"{O}/cluster_scores.tsv", faa=f"{O}/neighbours.faa"
+    output: tsv=f"{O}/candidates.tsv", faa=f"{O}/candidates.faa"
+    params: min_lin=config["min_lineages"], min_host=config["min_host_genera"]
+    script: "scripts/select_candidates.py"
+
+rule annotate_candidates:
+    input: hmm=config["pfam_hmm"], faa=f"{O}/candidates.faa", tsv=f"{O}/candidates.tsv"
+    output: tbl=f"{O}/candidates_pfam.tbl", tsv=f"{O}/candidates_annotated.tsv"
+    threads: T
+    shell:
+        """
+        hmmscan --cut_ga --cpu {threads} --tblout {output.tbl} {input.hmm} {input.faa} > /dev/null
+        python workflow/scripts/join_pfam.py {input.tsv} {output.tbl} {input.faa} {output.tsv}
+        """
+
+# Optional (slow, ~2,500 proteins against all of Pfam-A):
+#   snakemake -s workflow/Snakefile --cores 4 rerun/neighbours_pfam.tbl
+rule annotate_neighbours:
+    input: hmm=config["pfam_hmm"], faa=f"{O}/neighbours.faa"
+    output: f"{O}/neighbours_pfam.tbl"
+    threads: T
+    shell:
+        "hmmscan --cut_ga --cpu {threads} --tblout {output} {input.hmm} {input.faa} > /dev/null"
+
+
+# ---- Headline numbers, to check against the README ----
+rule summary:
+    input:
+        ids=f"{O}/rt_protein_ids.txt",
+        csv=f"{O}/rt_to_genome.csv",
+        rt=f"{O}/rtclu_cluster.tsv",
+        nbr=f"{O}/neighbours.tsv",
+        cand=f"{O}/candidates_annotated.tsv",
+    output: f"{O}/summary.txt"
+    shell:
+        """
+        {{
+        echo "RT proteins:        $(wc -l < {input.ids})"
+        echo "Genomes with an RT: $(cut -d, -f2 {input.csv} | sort -u | wc -l)"
+        echo "RT lineages (90%):  $(cut -f1 {input.rt} | sort -u | wc -l)"
+        echo "Neighbour entries:  $(($(wc -l < {input.nbr}) - 1))"
+        echo "Candidate families: $(($(wc -l < {input.cand}) - 1))"
+        }} > {output}
+        """

@@ -71,6 +71,10 @@ phage-rt-mining/
 ├── COMMANDS.md              # the run order, command by command
 ├── LICENSE
 ├── environment.yml          # conda environment (bioconda + conda-forge)
+├── config/config.yaml       # pipeline settings and thresholds
+├── workflow/
+│   ├── Snakefile            # sections 2-6 as a re-runnable pipeline
+│   └── scripts/             # one small script per pipeline step
 ├── .gitignore               # keeps raw data and large outputs out of git
 ├── scripts/
 │   ├── extract_neighbours.py    # genes within 10 either side of each RT
@@ -87,24 +91,43 @@ phage-rt-mining/
 
 ## Reproduce
 
-Most stages were run by hand at the shell; two steps are scripts. Run order, with the
-exact commands:
+Sections 2-6 of the analysis (controls, RT search, lineages, neighbourhoods, scoring,
+candidates, Pfam annotation) now re-run end to end as a Snakemake pipeline:
 
 ```bash
 mamba env create -f environment.yml
 mamba activate phage
-# then follow COMMANDS.md top to bottom
+# put the INPHARED files, PF00078.hmm and a hmmpress-ed Pfam-A.hmm in data/ (see COMMANDS.md section 1)
+snakemake -s workflow/Snakefile --cores 8
 ```
 
-`COMMANDS.md` holds the commands as they were actually run, recovered from the shell
-history of the original run and cross-checked against the options HMMER writes into its
-own output tables. One step is missing from that history: the `awk`/`cut` that turned
-`inphared_rt.tbl` into `rt_protein_ids.txt` and `rt_to_genome.csv`. It is marked
-[NOT RECORDED] there.
+Output goes to `rerun/`, leaving `results/` untouched. Thresholds live in
+`config/config.yaml`. A full run takes about 2 minutes on a laptop.
 
-The honest caveat is that this is a recovered transcript, not a pipeline. The steps ran
-by hand, in sequence, with the thresholds in each command; turning them into scripts that
-re-run end to end is the next piece of work.
+**Check against the original hand run** (16 Dec 2026, HMMER 3.4, MMseqs2 18.8cc5c):
+
+| Output | Hand run | Pipeline |
+|---|---|---|
+| Controls (BPP-1 / T4) | 1 / 0 hits | 1 / 0 hits |
+| Extra RTs at `-E 1e-5` | 0 | 0 |
+| RT proteins, genomes | 147 in 144 | 147 in 144 (identical ids) |
+| RT lineages (90%) | 76 | 76 (identical clusters) |
+| Neighbour entries | 2,519 | 2,519 (identical) |
+| Neighbour families | 1,196 | 1,195 (1,194 identical; one pair merged) |
+| Candidate families | 34 | 34 (same scores and Pfam labels) |
+
+Eight candidate families carry a different representative id in the re-run (candidate #1's
+family appears as `OR438930_00045` rather than `AY133112_00045`), because MMseqs2 picked
+another member to name the cluster; their lineage, host and genome counts are unchanged.
+With MMseqs2 20.ae60e instead, the RTs form 75 lineages, so the version is pinned in
+`environment.yml`.
+
+The pipeline also fills the one gap in the hand run: the step that built
+`rt_to_genome.csv` from the HMMER table (rule `rt_table`) reproduces the original file
+exactly.
+
+Sections 7-9 (locus re-annotation, the TR/VR repeat check and the candidate
+presence/absence tests) are still hand-run and documented in `COMMANDS.md`.
 
 Raw data is not stored here. INPHARED: https://github.com/RyanCook94/inphared
 (14 April 2025 release, RefSeq excluded). Pfam: PF00078 and Pfam-A.
@@ -126,7 +149,7 @@ Apply the same presence/absence test to RT-associated accessory genes reported i
 ## Data and tools
 
 INPHARED (Cook et al., 2021, PHAGE) and Pfam, searched with HMMER 3.4, MMseqs2 18.8cc5c,
-Prodigal 2.6.3, BLAST+ 2.17.0, seqkit 2.14.0, Entrez Direct, Biopython 1.88 and pandas 3.0.6
+Prodigal 2.6.3, BLAST+ 2.17.0, seqkit 2.14.0, Snakemake 9.27.2 (pipeline re-run), Entrez Direct, Biopython 1.88 and pandas 3.0.6
 under Python 3.11.16, on a macOS laptop.
 
 Remote homology and structure checks ran on the public web servers (HHpred at the MPI

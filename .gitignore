@@ -54,3 +54,7 @@ results/tr_check/*
 
 # Local handoff snapshot, not part of the repo
 phage-handoff.md
+
+# Snakemake run output and bookkeeping (re-created by the pipeline)
+rerun/
+.snakemake/

@@ -1,0 +1,18 @@
+# Settings for workflow/Snakefile. Values match the original hand run (see COMMANDS.md).
+
+proteins: data/14Apr2025_vConTACT2_proteins.faa        # INPHARED 14 Apr 2025, RefSeq excluded
+metadata: data/14Apr2025_data_excluding_refseq.tsv
+rt_hmm: data/PF00078.hmm                                # RVT_1
+pfam_hmm: data/Pfam-A.hmm                               # must be hmmpress-ed
+control_positive: data/bpp1_proteins.faa                # Bordetella phage BPP-1, has a DGR RT
+control_negative: data/t4_proteins.faa                  # phage T4, no RT
+
+outdir: rerun          # everything the pipeline writes goes here; results/ is left alone
+threads: 8             # the original hand run used --cpu 8
+
+window: 10             # genes either side of each RT
+rt_cluster_id: 0.9     # RT lineages: 90% identity
+nbr_cluster_id: 0.3    # neighbour families: 30% identity
+cluster_coverage: 0.8
+min_lineages: 3        # candidate families must span >= 3 RT lineages
+min_host_genera: 2     # ... and >= 2 host genera
